@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Studio by JSS The Print Zone</title>
+<meta name="description" content="Brand identity, packaging design and in-house printing for new product brands. From idea to printed packaging, under one roof in Okhla, New Delhi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------
+   Tokens — taken from the press room: process colours on board
+------------------------------------------------------------ */
+:root{
+  --board:#F3F4F1;      /* uncoated board, cool not cream */
+  --sheet:#FFFFFF;      /* coated sheet */
+  --key:#000000;        /* K */
+  --cyan:#00A0DC;       /* C */
+  --magenta:#D6006F;    /* M — the one accent */
+  --yellow:#FFE100;     /* Y */
+  --rule:#C9CCC5;
+  --muted:#4A4E48;
+  --maxw:1180px;
+  --gutter:clamp(16px,4vw,48px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--board);color:var(--key);
+  font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+
+/* type scale — 17 / 21 / 28 / 44 / 72 */
+h1,h2,h3{margin:0;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(40px,7.2vw,84px);font-variation-settings:"wdth" 125;font-weight:850}
+h2{font-size:clamp(30px,4.2vw,48px);font-variation-settings:"wdth" 118}
+h3{font-size:21px;font-variation-settings:"wdth" 108;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:52ch}
+.small{font-size:14px;color:var(--muted)}
+
+/* ---------------- nav ---------------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(243,244,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-variation-settings:"wdth" 112;font-size:17px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);font-variation-settings:"wdth" 100}
+.reg{width:22px;height:22px;flex:none}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-block;background:var(--key);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border:0;border-radius:2px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--magenta)}
+.btn.ghost{background:transparent;color:var(--key);box-shadow:inset 0 0 0 2px var(--key)}
+.btn.ghost:hover{background:var(--key);color:#fff}
+.btn .short{display:none}
+@media (max-width:860px){.nav ul{display:none}}
+@media (max-width:480px){.nav .btn .long{display:none}.nav .btn .short{display:inline}.brand small{white-space:nowrap}}
+
+/* ---------------- hero ---------------- */
+.hero{padding:clamp(48px,8vw,96px) 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{margin-bottom:28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.die{background:var(--sheet);padding:clamp(16px,3vw,32px);position:relative}
+.die svg{width:100%;height:auto}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:28px;border-top:2px solid var(--key)}
+.legend i.fold{border-top:2px dashed var(--cyan)}
+.legend i.bleed{border-top:1px solid var(--magenta)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* dieline draw — one orchestrated moment */
+.cut{fill:none;stroke:var(--key);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1900;stroke-dashoffset:1900;animation:draw 1.8s cubic-bezier(.6,0,.3,1) .2s forwards}
+.fold{fill:none;stroke:var(--cyan);stroke-width:1.2;stroke-dasharray:5 4;opacity:0;animation:fade .5s ease 1.7s forwards}
+.art{opacity:0;animation:fade .7s ease 2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .cut{animation:none;stroke-dashoffset:0}
+  .fold,.art{animation:none;opacity:1}
+  html{scroll-behavior:auto}
+}
+
+/* colour bar — used once, under the hero, as on a press sheet */
+.colourbar{display:grid;grid-template-columns:repeat(16,1fr);height:14px;margin-top:clamp(48px,7vw,88px)}
+.colourbar span:nth-child(4n+1){background:var(--cyan)}
+.colourbar span:nth-child(4n+2){background:var(--magenta)}
+.colourbar span:nth-child(4n+3){background:var(--yellow)}
+.colourbar span:nth-child(4n+4){background:var(--key)}
+.colourbar span:nth-child(n+5):nth-child(-n+8){opacity:.6}
+.colourbar span:nth-child(n+9):nth-child(-n+12){opacity:.35}
+.colourbar span:nth-child(n+13){opacity:.15}
+
+/* ---------------- sections ---------------- */
+section{padding:clamp(64px,9vw,120px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head p{margin:0}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr}}
+.white{background:var(--sheet)}
+
+/* process — a real sequence, so it is numbered */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--key)}
+.steps li{padding:22px 20px 0 0;position:relative}
+.steps li+li{padding-left:20px;border-left:1px dashed var(--rule)}
+.steps .n{font-size:44px;font-weight:850;font-variation-settings:"wdth" 125;line-height:1;margin-bottom:18px;display:block}
+.steps h3{margin-bottom:8px}
+.steps p{font-size:15px;color:var(--muted);margin:0}
+.steps .t{display:block;margin-top:12px;font-size:13px;font-weight:700}
+@media (max-width:960px){.steps{grid-template-columns:1fr 1fr}.steps li+li{border-left:0;padding-left:0}.steps li{border-bottom:1px dashed var(--rule);padding-bottom:24px}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* packages */
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--key);background:var(--sheet)}
+.tier{padding:28px 24px 32px;display:flex;flex-direction:column}
+.tier+.tier{border-left:1px solid var(--rule)}
+.tier.pick{background:var(--key);color:#fff}
+.tier.pick .small,.tier.pick li{color:#D9DBD6}
+.tier .for{font-size:15px;color:var(--muted);min-height:3.2em;margin:10px 0 20px}
+.tier.pick .for{color:#D9DBD6}
+.price{font-size:32px;font-weight:850;font-variation-settings:"wdth" 118;line-height:1}
+.price small{display:block;font-size:13px;font-weight:400;font-variation-settings:"wdth" 100;margin-top:6px;color:var(--muted)}
+.tier.pick .price small{color:#D9DBD6}
+.tier ul{list-style:none;padding:0;margin:22px 0 26px;font-size:15px;flex:1}
+.tier li{padding:7px 0 7px 18px;border-top:1px dashed var(--rule);position:relative}
+.tier.pick li{border-top-color:#3a3a3a}
+.tier li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--magenta)}
+.tier .btn{align-self:flex-start}
+.tier.pick .btn{background:var(--magenta)}
+.tier.pick .btn:hover{background:#fff;color:var(--key)}
+.badge{display:inline-block;font-size:12px;font-weight:700;background:var(--yellow);color:var(--key);padding:3px 8px;margin-bottom:12px;align-self:flex-start}
+@media (max-width:1020px){.tiers{grid-template-columns:1fr 1fr}.tier:nth-child(3){border-left:0}.tier:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:600px){.tiers{grid-template-columns:1fr}.tier+.tier{border-left:0;border-top:1px solid var(--rule)}}
+.addons{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:14px}
+.addons b{margin-right:6px}
+.addons span{border:1px solid var(--rule);background:var(--sheet);padding:5px 10px}
+.note{margin-top:18px;font-size:14px;color:var(--muted);max-width:80ch}
+
+/* compare */
+.compare{width:100%;border-collapse:collapse;font-size:15px;background:var(--sheet)}
+.compare th,.compare td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--rule);vertical-align:top}
+.compare thead th{border-bottom:2px solid var(--key);font-variation-settings:"wdth" 112;font-size:16px}
+.compare td:first-child{font-weight:700;width:24%}
+.compare .us{background:#FFF9C2}
+.compare thead .us{background:var(--yellow)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll table{min-width:720px}
+
+/* factory */
+.factory{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--key)}
+.facts div{padding:22px 0;border-bottom:1px solid var(--rule)}
+.facts div:nth-child(odd){padding-right:20px}
+.facts div:nth-child(even){padding-left:20px;border-left:1px dashed var(--rule)}
+.facts b{display:block;font-size:30px;font-weight:850;font-variation-settings:"wdth" 120;line-height:1.05;margin-bottom:6px}
+.facts span{font-size:14px;color:var(--muted)}
+.finishes{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.finishes span{font-size:14px;padding:6px 12px;background:var(--sheet);border:1px solid var(--rule)}
+@media (max-width:860px){.factory{grid-template-columns:1fr}}
+
+/* case */
+.case{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:start}
+.case-card{background:var(--key);color:#fff;padding:clamp(24px,4vw,44px)}
+.case-card h3{font-size:28px;font-variation-settings:"wdth" 120;margin-bottom:16px}
+.case-card p{color:#D9DBD6}
+.case-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.case-list li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding-top:10px;border-top:1px solid #333;font-size:15px}
+.case-list li b{color:#fff}
+.disclose{font-size:13px;color:#A9ACA6;margin-top:22px}
+@media (max-width:860px){.case{grid-template-columns:1fr}}
+
+/* faq */
+.faq{border-top:2px solid var(--key);max-width:860px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:28px;font-weight:400;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding-bottom:12px}
+
+/* enquiry */
+.enquire{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,72px)}
+.enquire>*{min-width:0}
+@media (max-width:860px){.enquire{grid-template-columns:1fr}}
+form{background:var(--sheet);padding:clamp(20px,3.5vw,40px);border:2px solid var(--key)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.field{margin-bottom:18px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #9EA29A;background:#fff;border-radius:2px;color:var(--key)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,160,220,.25)}
+textarea{min-height:110px;resize:vertical}
+.err{color:var(--magenta);font-size:13px;margin-top:6px;display:none}
+.field.bad input,.field.bad select{border-color:var(--magenta)}
+.field.bad .err{display:block}
+.sent{display:none;margin-top:16px;padding:14px 16px;background:#E6F6FC;border-left:4px solid var(--cyan);font-size:15px}
+.contact-lines{list-style:none;padding:0;margin:28px 0 0;font-size:16px}
+.contact-lines li{padding:12px 0;border-top:1px solid var(--rule)}
+.contact-lines b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+
+footer{border-top:2px solid var(--key);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="none" stroke="#000" stroke-width="1.5"/><path d="M12 0v24M0 12h24" stroke="#000" stroke-width="1.5"/></svg>
+      <span>Launch Studio<small>by JSS The Print Zone</small></span>
+    </a>
+    <ul>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#factory">The factory</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn" href="#enquire"><span class="long">Book a discovery call</span><span class="short">Book a call</span></a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Your brand, designed and printed under one roof.</h1>
+      <p class="lede">We design your logo and packaging, engineer it for the press, and print it in our own factory in Okhla. The box you approve is the box you get.</p>
+      <div class="actions">
+        <a class="btn" href="#enquire">Book a discovery call</a>
+        <a class="btn ghost" href="#packages">See packages</a>
+      </div>
+    </div>
+    <figure class="die" style="margin:0">
+      <svg viewBox="-24 -24 424 380" role="img" aria-labelledby="dieT">
+        <title id="dieT">Dieline of a tuck-end carton, showing cut lines, fold lines and printed artwork on each panel</title>
+        <!-- registration marks -->
+        <g stroke="#000" stroke-width=".8" fill="none" aria-hidden="true">
+          <g transform="translate(-12,-12)"><circle r="5"/><path d="M-9 0h18M0-9v18"/></g>
+          <g transform="translate(388,-12)"><circle r="5"/><path d="M-9 0h18M0-9v18"/></g>
+          <g transform="translate(-12,344)"><circle r="5"/><path d="M-9 0h18M0-9v18"/></g>
+          <g transform="translate(388,344)"><circle r="5"/><path d="M-9 0h18M0-9v18"/></g>
+        </g>
+        <!-- printed artwork -->
+        <g class="art" aria-hidden="true">
+          <rect x="100" y="80" width="100" height="160" fill="#D6006F"/>
+          <rect x="260" y="80" width="100" height="160" fill="#D6006F"/>
+          <rect x="40" y="80" width="60" height="160" fill="#FFE100"/>
+          <rect x="200" y="80" width="60" height="160" fill="#FFE100"/>
+          <rect x="100" y="20" width="100" height="60" fill="#D6006F" opacity=".85"/>
+          <circle cx="150" cy="135" r="22" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <path d="M141 135l6 6 12-13" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <text x="150" y="186" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" text-anchor="middle" style="font-variation-settings:'wdth' 120">Your brand</text>
+          <text x="150" y="204" fill="#fff" font-family="Archivo, Arial, sans-serif" font-size="8.5" text-anchor="middle">Daily face mist · 50 ml</text>
+          <g fill="#fff"><rect x="276" y="98" width="68" height="3"/><rect x="276" y="106" width="56" height="3"/><rect x="276" y="114" width="62" height="3"/><rect x="276" y="122" width="44" height="3"/></g>
+          <g fill="#000"><rect x="282" y="190" width="56" height="34" fill="#fff"/>
+            <path d="M286 194h2v22h-2zM290 194h1v22h-1zM293 194h3v22h-3zM298 194h1v22h-1zM301 194h2v22h-2zM305 194h1v22h-1zM308 194h3v22h-3zM313 194h1v22h-1zM316 194h2v22h-2zM320 194h1v22h-1zM323 194h3v22h-3zM328 194h1v22h-1zM331 194h2v22h-2z"/></g>
+          <g fill="#000" opacity=".55"><rect x="50" y="100" width="40" height="3"/><rect x="50" y="108" width="32" height="3"/><rect x="210" y="100" width="40" height="3"/><rect x="210" y="108" width="28" height="3"/></g>
+        </g>
+        <!-- fold lines -->
+        <path class="fold" d="M40 80V240M100 80V240M200 80V240M260 80V240M100 80H200M100 20H200M40 80H100M200 80H260M40 240H100M200 240H360M260 300H360"/>
+        <!-- cut line -->
+        <path class="cut" d="M40 80 L44 55 L96 55 L100 80 L100 20 L104 4 Q106 0 110 0 L190 0 Q194 0 196 4 L200 20 L200 80 L204 55 L256 55 L260 80 L360 80 L360 240 L360 300 L356 316 Q354 320 350 320 L270 320 Q266 320 264 316 L260 300 L260 240 L256 265 L204 265 L200 240 L100 240 L96 265 L44 265 L40 240 L20 228 L20 92 Z"/>
+      </svg>
+      <figcaption class="legend">
+        <span><i></i>Cut line</span>
+        <span><i class="fold"></i>Fold line</span>
+        <span>Every pack is engineered for the die it runs on</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="colourbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>From idea to boxes on your shelf.</h2>
+      <p class="lede">One team from the first conversation to dispatch. No hand-off between a designer who doesn't know print and a printer who doesn't know your brand.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Discover</h3><p>A short call and a brief: your product, customer, price point and launch date.</p><span class="t">Week 1</span></li>
+      <li><span class="n">2</span><h3>Identity</h3><p>Logo, colours and type, presented as distinct concepts. You pick one and refine it.</p><span class="t">Weeks 1–3</span></li>
+      <li><span class="n">3</span><h3>Packaging</h3><p>Artwork built on real dielines for your exact bottle or jar size, with all label copy in place.</p><span class="t">Weeks 3–5</span></li>
+      <li><span class="n">4</span><h3>Sample</h3><p>You hold a physical prototype before a single sheet goes on the press.</p><span class="t">About 1 week</span></li>
+      <li><span class="n">5</span><h3>Print &amp; launch</h3><p>Production on our press, quality checked against your approved proof, then dispatched.</p><span class="t">About 7 working days</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section id="packages" class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pick where you are starting from.</h2>
+      <p class="lede">Design is a fixed fee. Printing is billed separately at our standard rates for the quantity you actually order.</p>
+    </div>
+    <div class="tiers" id="tiers"><!-- rendered from PACKAGES below --></div>
+    <div class="addons"><b>Add to any package:</b><span>Extra product variant</span><span>Naming</span><span>3D renders</span><span>Product photography</span><span>Shopify store</span><span>Rigid gift box</span><span>Short runs from a few hundred units</span><span>Rush delivery</span></div>
+    <p class="note">Quotes exclude GST and printing. Timelines assume you send feedback within 3 working days at each stage. Revision rounds beyond those included are charged by the hour.</p>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why one partner beats three.</h2>
+      <p class="lede">Most founders hire a designer, then go looking for a printer, then find out the design can't be printed the way it was promised.</p>
+    </div>
+    <div class="scroll">
+      <table class="compare">
+        <thead><tr><th scope="col"></th><th scope="col">Design agency</th><th scope="col">Freelancer</th><th scope="col">Printer</th><th scope="col" class="us">Launch Studio</th></tr></thead>
+        <tbody>
+          <tr><td>Brand &amp; packaging design</td><td>Yes</td><td>Yes, quality varies</td><td>Rarely</td><td class="us">Yes</td></tr>
+          <tr><td>Dielines and print-ready files</td><td>Often outsourced</td><td>Sometimes</td><td>You supply them</td><td class="us">Built in-house for our dies</td></tr>
+          <tr><td>Physical samples before printing</td><td>Extra vendor</td><td>No</td><td>Sometimes</td><td class="us">Included in every package</td></tr>
+          <tr><td>Who answers if colours print wrong</td><td>“Talk to your printer”</td><td>No one</td><td>“The file was like this”</td><td class="us">Us. We did both.</td></tr>
+          <tr><td>Reorders and new products</td><td>New project each time</td><td>If they're still around</td><td>Print only</td><td class="us">Artwork and dies already on file</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FACTORY ================= -->
+<section id="factory" class="white">
+  <div class="wrap factory">
+    <div>
+      <h2 style="margin-bottom:24px">Come and see the press.</h2>
+      <p class="lede">We are a working packaging factory in Okhla, New Delhi, not a studio with a printer on speed dial. Book a visit and watch your sheets come off the machine.</p>
+      <div class="finishes" aria-label="Finishes we do in-house">
+        <span>Matte &amp; gloss lamination</span><span>Foil stamping</span><span>Spot UV</span><span>Embossing</span><span>Die-cutting</span><span>Rigid box making</span>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>6-colour</b><span>Heidelberg offset press</span></div>
+      <div><b>Since 2003</b><span>Printing and packaging in Okhla</span></div>
+      <div><b>50+</b><span>Brands and businesses served</span></div>
+      <div><b>~7 days</b><span>Typical print turnaround after artwork approval</span></div>
+      <div><b>Cartons to rigid boxes</b><span>Mono cartons, labels, sleeves, corrugated outers, rigid boxes</span></div>
+      <div><b>Websites too</b><span>SEO websites and Shopify stores for your launch</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE ================= -->
+<section id="work">
+  <div class="wrap case">
+    <div>
+      <h2 style="margin-bottom:24px">Built by us, sold on Amazon and Shopify.</h2>
+      <p class="lede">Nooré Beauty is a spray-format skincare brand we took from a blank page to a live store. We did the identity and packaging, printed every box, and built the online shop.</p>
+    </div>
+    <div class="case-card">
+      <h3>Nooré Beauty</h3>
+      <p>Three skincare sprays, a gift set and an online launch.</p>
+      <ul class="case-list">
+        <li><b>Packaging</b><span>Printed mono cartons for 3 products</span></li>
+        <li><b>Gift set</b><span>Rigid box with individual cartons inside</span></li>
+        <li><b>Online</b><span>Shopify store, payments and shipping, Amazon listings</span></li>
+        <li><b>Live at</b><span><a href="https://noorebeauty.co.in" rel="noopener">noorebeauty.co.in</a></span></li>
+      </ul>
+      <p class="disclose">Nooré Beauty is owned by our founding family. We work under NDA with every client and keep your plans confidential.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="white">
+  <div class="wrap">
+    <div class="sec-head"><h2>Questions founders ask us.</h2><p></p></div>
+    <div class="faq">
+      <details><summary>What is the minimum order quantity?</summary><p>For offset printing our working minimum is around 2,000 pieces per design. If you need fewer for your first batch, we arrange a short digital run of a few hundred units through a trusted partner, using the same artwork, so you can move to offset when you grow.</p></details>
+      <details><summary>How long does a full launch take?</summary><p>Brand Kit takes about 4 weeks. Launch Ready, including your first print run, takes about 7 weeks. The biggest factor is how quickly feedback comes back at each stage.</p></details>
+      <details><summary>Who owns the logo and artwork?</summary><p>You do, once the project is paid in full. You get print-ready PDFs and vector logo files, and the editable source files for your packaging.</p></details>
+      <details><summary>How do payments work?</summary><p>For design: 50% to start, 30% when you approve a concept, 20% before final files. For printing: 50% when you sign off the artwork, 50% before dispatch.</p></details>
+      <details><summary>Can you handle my label compliance or trademark?</summary><p>We make sure every mandatory field has a place on the pack and nothing is missing from the brief. The legal content itself is your responsibility. For trademarks, we connect you with an attorney for a search and filing before your logo is finalised.</p></details>
+      <details><summary>Can I bring my own design and only use you for printing?</summary><p>Yes. We print for existing brands every day. We will check your files against our dielines before printing.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENQUIRE ================= -->
+<section id="enquire">
+  <div class="wrap enquire">
+    <div>
+      <h2 style="margin-bottom:24px">Tell us what you're launching.</h2>
+      <p class="lede">We reply within one working day with a short call slot and a questionnaire.</p>
+      <ul class="contact-lines">
+        <li><b>Email</b><a href="mailto:info@jsstheprintzone.com">info@jsstheprintzone.com</a></li>
+        <li><b>Factory</b>Okhla, New Delhi. Visits by appointment.</li>
+      </ul>
+    </div>
+    <form id="enq" novalidate>
+      <div class="grid2">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><div class="err">Enter your name.</div></div>
+        <div class="field"><label for="brand">Brand or company</label><input id="brand" name="brand" autocomplete="organization"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err">Enter a valid email address.</div></div>
+        <div class="field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="pkg">Package you're interested in</label>
+          <select id="pkg" name="pkg"><option>Not sure yet</option></select></div>
+        <div class="field"><label for="cat">Product category</label>
+          <select id="cat" name="cat"><option>Skincare &amp; beauty</option><option>Food &amp; beverage</option><option>Gifting</option><option>Wellness &amp; supplements</option><option>Home &amp; lifestyle</option><option>Other</option></select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="skus">Number of products</label><input id="skus" name="skus" type="number" min="1" inputmode="numeric" placeholder="e.g. 3"></div>
+        <div class="field"><label for="launch">Target launch month</label><input id="launch" name="launch" type="month"></div>
+      </div>
+      <div class="field"><label for="msg">Anything else we should know?</label><textarea id="msg" name="msg" placeholder="Bottle sizes, quantities, brands you admire, where you plan to sell"></textarea></div>
+      <button class="btn" type="submit">Send enquiry</button>
+      <div class="sent" id="sent" role="status">Your email app has opened with the enquiry filled in. Press send there to reach us. If nothing opened, email us at info@jsstheprintzone.com.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Launch Studio by JSS The Print Zone · Okhla, New Delhi</span>
+    <span>© <span id="yr"></span> JSS The Print Zone</span>
+  </div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------
+   EDIT PACKAGES HERE. Prices are excl. GST and printing.
+   Set price to null to show "Quote on request".
+   Prices hidden until the rate card is approved — replace null with the number to show "From ₹X".
+------------------------------------------------------------ */
+const PACKAGES = [
+  { name:"Brand Kit", price:null /* illustrative, not approved: 58000 */, weeks:"About 4 weeks",
+    for:"You have a product and a launch date, but no brand yet.",
+    items:["Logo, colours and type","4–6 page brand guide","Packaging design for 1 product","Print-ready artwork and dieline","3 physical samples","Business cards, 1 pack printed","2 concepts, 2 revision rounds"] },
+  { name:"Launch Ready", price:null /* illustrative, not approved: 104000 */, weeks:"About 7 weeks", pick:true,
+    for:"You're ready for your first production run.",
+    items:["Everything in Brand Kit","Packaging for 2 products","Insert, flyer and card design","Packaging copywriting","2 3D renders, 5 samples","First print run managed end to end"] },
+  { name:"Market Ready", price:null /* illustrative, not approved: 226000 */, weeks:"About 10 weeks",
+    for:"You're launching online with 3–4 products.",
+    items:["Full identity and brand guidelines","Packaging for up to 4 products","Branded shipping box","Shopify store, set up and live","1-day product photoshoot","10 launch social posts","3 concepts, 3 revision rounds"] },
+  { name:"Signature", price:null, weeks:"About 12 weeks",
+    for:"Gift-led or premium launches where the box is the experience.",
+    items:["Brand strategy workshop","Naming, with trademark screening","Packaging for up to 6 products","Rigid PR or gift box","Studio and lifestyle photoshoots","Shopify store and launch creatives"] },
+];
+
+const fmtINR = n => "₹" + n.toLocaleString("en-IN");
+const tiers = document.getElementById("tiers");
+const pkgSel = document.getElementById("pkg");
+PACKAGES.forEach(p => {
+  const el = document.createElement("article");
+  el.className = "tier" + (p.pick ? " pick" : "");
+  el.innerHTML =
+    (p.pick ? '<span class="badge">Most founders start here</span>' : '') +
+    `<h3>${p.name}</h3><p class="for">${p.for}</p>` +
+    `<div class="price">${p.price ? "From " + fmtINR(p.price) : "Quote on request"}<small>${p.weeks}</small></div>` +
+    `<ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>` +
+    `<a class="btn${p.pick ? "" : " ghost"}" href="#enquire" data-pkg="${p.name}">Ask about ${p.name}</a>`;
+  tiers.appendChild(el);
+  const o = document.createElement("option"); o.textContent = p.name; pkgSel.appendChild(o);
+});
+tiers.addEventListener("click", e => {
+  const a = e.target.closest("[data-pkg]"); if (a) pkgSel.value = a.dataset.pkg;
+});
+
+/* Enquiry: opens the visitor's email app, addressed to JSS */
+const TO = "info@jsstheprintzone.com";
+document.getElementById("enq").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = id => f.querySelector("#" + id).value.trim();
+  let ok = true;
+  [["name", v("name").length > 0], ["email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))]].forEach(([id, good]) => {
+    f.querySelector("#" + id).closest(".field").classList.toggle("bad", !good);
+    if (!good) ok = false;
+  });
+  if (!ok) { f.querySelector(".bad input").focus(); return; }
+  const body = [
+    `Name: ${v("name")}`, `Brand: ${v("brand")}`, `Email: ${v("email")}`, `Phone: ${v("phone")}`,
+    `Package: ${v("pkg")}`, `Category: ${v("cat")}`, `Products: ${v("skus")}`, `Launch: ${v("launch")}`,
+    "", v("msg")
+  ].join("\n");
+  const subject = `Launch Studio enquiry: ${v("brand") || v("name")}`;
+  window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  document.getElementById("sent").style.display = "block";
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
