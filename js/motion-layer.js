@@ -113,6 +113,16 @@
     .from(".stage .sticker", { scale: 0, duration: 0.5, ease: "back.out(2.2)", stagger: 0.12 }, "-=0.3")
     .add(() => setFold(true), "+=0.15");
 
+  /* ---------- floating y2k sparkles (GSAP) ---------- */
+  gsap.utils.toArray(".y2k").forEach((el, i) => {
+    gsap.from(el, { scale: 0, rotation: -180, duration: 0.8, ease: "back.out(2)", delay: 0.9 + i * 0.12 });
+    gsap.to(el, { y: i % 2 ? 12 : -12, rotation: i % 2 ? 20 : -20, duration: 2.6 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.8 });
+  });
+  gsap.utils.toArray(".head-sticker").forEach((el) => {
+    gsap.from(el, { scale: 0, rotation: 25, duration: 0.6, ease: "back.out(2.4)",
+      scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+  });
+
   /* ---------- ticker (GSAP) — slows on hover ---------- */
   const track = document.querySelector(".ticker .track");
   if (track) {
